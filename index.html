@@ -202,8 +202,22 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 .donate .lead{margin-top:16px}
 .hadith{margin:22px 0 0;padding:16px 20px;border-radius:20px;background:light-dark(#fff4d6,#2f2410);border-left:4px solid var(--sun);font-size:15.5px;line-height:1.6}
 .hadith cite{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:13.5px;color:var(--soft)}
-.donate .btn-wa{margin-top:26px}
+.bank{position:relative;overflow:hidden;margin-top:26px;padding:20px 22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#00a39a 0%,#007f78 60%,#006a64 100%);box-shadow:0 18px 36px -22px rgba(0,106,100,.8)}
+.bank::after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.bank-top{display:flex;align-items:center;gap:14px}
+.bank-logo{display:grid;place-items:center;width:84px;height:56px;border-radius:14px;background:#fff;flex:none}
+.bank-logo img{display:block;width:62px;height:auto}
+.bank-lbl{font:600 17px/1.2 Fredoka,sans-serif}
+.bank-lbl small{display:block;margin-top:3px;font:600 13.5px/1.2 Nunito,sans-serif;color:#c9f2ee}
+.acc{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:18px}
+.acc-no{font:700 clamp(28px,4vw,36px)/1 Fredoka,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.copy{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#006a64;font:700 15px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .2s,background .2s}
+.copy:hover{transform:translateY(-2px)}
+.copy.done{background:#f8ac2c;color:#3a1410}
+.acc-name{position:relative;z-index:1;margin-top:10px;font-size:15.5px;color:#d8f5f2}
+.acc-name b{color:#fff}
 .don-note{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+.don-note b{color:var(--ink)}
 .uses{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .uses li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:light-dark(#fbefe7,#2e1a16);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .uses li:hover{transform:translateX(-4px)}
@@ -589,10 +603,18 @@ footer nav a:hover{text-decoration:underline}
         <h2>Ikut menjaga semangat belajar santri</h2>
         <p class="lead">Belajar di TPQ Baiturrahman gratis untuk semua anak. Agar kegiatan ini terus berjalan dan semakin bermanfaat, kami membuka kesempatan bagi Bapak/Ibu yang ingin berdonasi atau berinfaq. Setiap rupiah yang Anda titipkan akan digunakan untuk kegiatan belajar dan pembinaan santri, insya Allah.</p>
         <blockquote class="hadith">"Apabila seorang manusia meninggal dunia, terputuslah amalnya kecuali tiga perkara: sedekah jariyah, ilmu yang bermanfaat, dan anak shalih yang mendoakannya."<cite>HR. Muslim</cite></blockquote>
-        <a class="btn btn-wa" href="https://wa.me/6281213041786?text=Assalamu%27alaikum%2C%20saya%20ingin%20berdonasi%20%28infaq%29%20untuk%20kegiatan%20TPQ%20Baiturrahman.%20Bagaimana%20caranya%3F" target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Donasi via WhatsApp
-        </a>
-        <span class="don-note">Info rekening dan cara donasi dijelaskan langsung oleh pengurus melalui WhatsApp <span class="time">+62 812-1304-1786</span>.</span>
+        <div class="bank">
+          <div class="bank-top">
+            <span class="bank-logo"><picture><source srcset="assets/bsi-logo.webp" type="image/webp"><img src="assets/bsi-logo.png" alt="Bank Syariah Indonesia (BSI)" width="77" height="48" loading="lazy" decoding="async"></picture></span>
+            <span class="bank-lbl">Rekening donasi<small>Bank Syariah Indonesia</small></span>
+          </div>
+          <div class="acc">
+            <span class="acc-no" id="accNo">7399765719</span>
+            <button type="button" class="copy" id="copyAcc" data-copy="7399765719" aria-label="Salin nomor rekening 7399765719">Salin</button>
+          </div>
+          <p class="acc-name">a.n. <b>TPQ Baiturrahman</b></p>
+        </div>
+        <span class="don-note">Pastikan nama penerima tertulis <b>TPQ Baiturrahman</b> sebelum transfer. Jazakumullahu khairan atas kebaikan Anda.</span>
       </div>
       <div><p class="uses-h">Donasi Anda membantu</p>
       <ul class="uses">
@@ -767,6 +789,12 @@ footer nav a:hover{text-decoration:underline}
     const st=document.getElementById('prstars');let sd=11;const rr=()=>(sd=(sd*9301+49297)%233280)/233280;
     st.innerHTML=Array.from({length:40},()=>`<circle class="tw" cx="${(rr()*100).toFixed(1)}%" cy="${(rr()*60).toFixed(1)}%" r="${(rr()*1.4+.5).toFixed(1)}" fill="#fff" style="animation-delay:-${(rr()*3).toFixed(1)}s"/>`).join('');
   }
+
+  /* salin nomor rekening */
+  {const cb=document.getElementById('copyAcc');if(cb)cb.addEventListener('click',async()=>{const v=cb.dataset.copy;let ok=false;
+    try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+    if(ok){cb.textContent='Tersalin ✓';cb.classList.add('done');setTimeout(()=>{cb.textContent='Salin';cb.classList.remove('done')},2200)}
+    else{const r=document.createRange();r.selectNodeContents(document.getElementById('accNo'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}})}
 
   const stars=document.getElementById('stars');
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
