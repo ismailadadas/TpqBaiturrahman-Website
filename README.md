@@ -14,7 +14,7 @@ Website: https://www.tpqbaiturrahman.com/
 - **Flashcard huruf hijaiyah**: 5 kartu untuk anak, mode pilihan ganda atau tebak sendiri
 - **Jadwal sholat** hari ini untuk DKI Jakarta (Cipayung, Jakarta Timur): dihitung otomatis dengan kriteria Kemenag RI, lengkap dengan hitung mundur ke waktu sholat berikutnya
 - **Testimoni** orang tua santri
-- **Kontak**: langsung ke WhatsApp +62 812-1304-1786 dan alamat
+- **Kontak**: termasuk Instagram @tpqbaiturrahmansetu; langsung ke WhatsApp +62 812-1304-1786 dan alamat
 
 ## Tech stack
 
