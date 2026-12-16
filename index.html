@@ -200,19 +200,23 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 /* donasi */
 .donate{position:relative;overflow:hidden;padding:clamp(24px,4vw,44px);border-radius:36px;background:var(--card);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(94,21,19,.55)}
 .donate::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.35),rgba(255,201,60,0) 70%);pointer-events:none}
-.don-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:end}
+.don-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 40px;align-items:center}
 .don-head .lead{margin-top:12px}
-.uses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.uses li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:light-dark(#fbefe7,#2e1a16);font:600 15px/1 Fredoka,sans-serif}
-.uses .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.uses .ic svg{width:16px;height:16px}
+.uses-h{margin:0 0 10px;font:600 15px/1.2 Fredoka,sans-serif;color:var(--soft)}
+.uses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.uses li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:18px;background:light-dark(#fbefe7,#2e1a16)}
+.uses b{display:block;font:600 15.5px/1.2 Fredoka,sans-serif}
+.uses small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--soft)}
+.uses .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.uses .ic svg{width:18px;height:18px}
 .pay{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
 .bank{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#00a39a 0%,#007f78 60%,#006a64 100%);box-shadow:0 18px 36px -22px rgba(0,106,100,.8)}
 .bank::after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
 .bank-top{display:flex;align-items:center;gap:12px}
 .bank-logo{display:grid;place-items:center;width:72px;height:48px;border-radius:12px;background:#fff;flex:none}
 .bank-logo img{display:block;width:54px;height:auto}
-.bank-lbl{font:600 16px/1.2 Fredoka,sans-serif}
+.bank-lbl{font:600 17px/1.2 Fredoka,sans-serif}
+.bank-lbl small{display:block;margin-top:3px;font:600 13px/1.2 Nunito,sans-serif;color:#c9f2ee}
 .acc{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-top:16px}
 .acc-no{font:700 clamp(26px,3.4vw,34px)/1 Fredoka,sans-serif;letter-spacing:.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .copy{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:#006a64;font:700 15px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .2s,background .2s}
@@ -220,19 +224,23 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 .copy.done{background:#f8ac2c;color:#3a1410}
 .acc-name{position:relative;z-index:1;margin-top:10px;font-size:15px;color:#d8f5f2}
 .acc-name b{color:#fff}
-.qris{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:24px;background:#fff;box-shadow:0 0 0 2px light-dark(#f1d5c7,#3a2420)}
-.qr{display:block;width:100%;height:auto;border-radius:10px}
-.qr-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.qris-body{display:flex;flex-direction:column;gap:8px;color:#2a1210}
-.qris-tag{align-self:flex-start;padding:4px 10px;border-radius:8px;background:#e31e24;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em}
-.qris-body b{font:600 18px/1.2 Fredoka,sans-serif}
-.qris-body small{font-size:13.5px;color:#86685f;font-weight:700}
+.qris{display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px 22px;border-radius:24px;background:#fff;color:#2a1210;box-shadow:0 0 0 2px light-dark(#f1d5c7,#3a2420)}
+.qris-top{display:flex;align-items:center;gap:12px}
+.qris-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fdecec;color:#e31e24;flex:none}
+.qris-ic svg{width:28px;height:28px}
+.qris p{margin:0;font-size:14.5px;line-height:1.5;color:#6b4a44}
+.qris-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#e31e24;color:#fff;font:600 16px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 0 #a5161b;transition:transform .2s}
+.qris-btn:hover{transform:translateY(-2px)}
+.qris-btn svg{width:20px;height:20px}
+.don-note{position:relative;display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--soft)}
+.don-note svg{width:18px;height:18px;color:#1fa855;flex:none}
+.qris-tag{display:inline-block;margin-bottom:4px;padding:4px 10px;border-radius:8px;background:#e31e24;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em}
 .qdlg{padding:16px;border:0;border-radius:24px;background:#fff;max-width:min(94vw,560px);max-height:94vh;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .qdlg::backdrop{background:rgba(30,8,8,.7);backdrop-filter:blur(3px)}
 .qdlg img{display:block;width:auto;max-width:100%;max-height:calc(94vh - 110px);margin:0 auto;border-radius:12px}
 .qdlg .btn{margin-top:12px}
 @media(max-width:900px){.don-head,.pay{grid-template-columns:minmax(0,1fr)}.uses{justify-content:flex-start}}
-@media(max-width:420px){.qris{grid-template-columns:120px minmax(0,1fr);gap:12px}}
+@media(max-width:600px){.uses{grid-template-columns:minmax(0,1fr)}.qris-btn{align-self:stretch;justify-content:center}}
 
 /* testimoni */
 .testi{background:light-dark(#fbefe7,#1f110e)}
@@ -607,20 +615,23 @@ footer nav a:hover{text-decoration:underline}
         <div>
           <p class="kicker">Donasi &amp; infaq</p>
           <h2>Ikut menjaga semangat belajar santri</h2>
-          <p class="lead">TPQ Baiturrahman gratis untuk semua anak. Donasi Anda membantu kegiatan santri terus berjalan.</p>
+          <p class="lead">Belajar di TPQ Baiturrahman gratis untuk semua anak. Donasi dan infaq Anda membantu kegiatan belajar santri terus berjalan dan semakin bermanfaat, insya Allah.</p>
         </div>
-        <ul class="uses" aria-label="Donasi digunakan untuk">
-          <li><span class="ic" style="background:#b12b24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></span>Sarana mengaji</li>
-          <li><span class="ic" style="background:#17807d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 3c0 2 1.5 2 1.5 4M12 3c0 2 1.5 2 1.5 4M16 3c0 2 1.5 2 1.5 4"/></svg></span>Konsumsi</li>
-          <li><span class="ic" style="background:#4e7a3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-11 4 6 3-4 6 9z"/><circle cx="17" cy="5" r="2"/></svg></span>Tadabur alam</li>
-          <li><span class="ic" style="background:#e9a20f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3M17 6h2.5a2.5 2.5 0 0 1-2.6 3"/></svg></span>Lomba anak</li>
-        </ul>
+        <div>
+          <p class="uses-h">Donasi Anda digunakan untuk</p>
+          <ul class="uses">
+            <li><span class="ic" style="background:#b12b24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg></span><span><b>Sarana mengaji</b><small>Al-Qur'an, Iqra', dan alat belajar</small></span></li>
+            <li><span class="ic" style="background:#17807d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 3c0 2 1.5 2 1.5 4M12 3c0 2 1.5 2 1.5 4M16 3c0 2 1.5 2 1.5 4"/></svg></span><span><b>Konsumsi</b><small>Makan dan minum santri</small></span></li>
+            <li><span class="ic" style="background:#4e7a3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-11 4 6 3-4 6 9z"/><circle cx="17" cy="5" r="2"/></svg></span><span><b>Tadabur alam</b><small>Belajar mengenal ciptaan Allah</small></span></li>
+            <li><span class="ic" style="background:#e9a20f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3M17 6h2.5a2.5 2.5 0 0 1-2.6 3"/></svg></span><span><b>Lomba anak</b><small>Festival Anak Shaleh dan lainnya</small></span></li>
+          </ul>
+        </div>
       </div>
       <div class="pay">
         <div class="bank">
           <div class="bank-top">
             <span class="bank-logo"><picture><source srcset="assets/bsi-logo.webp" type="image/webp"><img src="assets/bsi-logo.png" alt="Bank Syariah Indonesia (BSI)" width="77" height="48" loading="lazy" decoding="async"></picture></span>
-            <span class="bank-lbl">Transfer BSI</span>
+            <span class="bank-lbl">Transfer bank<small>Bank Syariah Indonesia (BSI)</small></span>
           </div>
           <div class="acc">
             <span class="acc-no" id="accNo">7399765719</span>
@@ -629,14 +640,15 @@ footer nav a:hover{text-decoration:underline}
           <p class="acc-name">a.n. <b>TPQ Baiturrahman</b></p>
         </div>
         <div class="qris">
-          <button type="button" class="qr-zoom" id="qrisOpen" aria-label="Perbesar QRIS"><img class="qr" src="assets/qris-code.png" alt="Kode QRIS donasi TPQ Baiturrahman" width="511" height="511" loading="lazy" decoding="async"></button>
-          <div class="qris-body">
-            <span class="qris-tag">QRIS</span>
-            <b>Scan untuk donasi</b>
-            <small>a.n. TPQ BAITURRAHMAN</small>
+          <div class="qris-top">
+            <span class="qris-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg></span>
+            <span><span class="qris-tag">QRIS</span><span class="bank-lbl" style="display:block;color:#2a1210">Scan QRIS</span></span>
           </div>
+          <p>Bisa dibayar dari aplikasi m-banking atau e-wallet apa pun yang berlogo QRIS, a.n. <b>TPQ BAITURRAHMAN</b>.</p>
+          <button type="button" class="qris-btn" id="qrisOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg>Tampilkan QRIS</button>
         </div>
       </div>
+      <p class="don-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pastikan penerima tertulis TPQ Baiturrahman. Jazakumullahu khairan atas kebaikan Anda.</p>
       <dialog class="qdlg" id="qrisDlg" aria-label="QRIS TPQ Baiturrahman">
         <img src="assets/qris-tpq-baiturrahman.jpg" alt="QRIS resmi TPQ Baiturrahman, NMID ID1026664916206" width="796" height="1124" loading="lazy" decoding="async">
         <button type="button" class="btn qbtn" id="qrisClose">Tutup</button>
