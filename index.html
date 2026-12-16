@@ -217,6 +217,24 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 .copy.done{background:#f8ac2c;color:#3a1410}
 .acc-name{position:relative;z-index:1;margin-top:10px;font-size:15.5px;color:#d8f5f2}
 .acc-name b{color:#fff}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--soft);font:600 14px/1 Fredoka,sans-serif}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.qris{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:center;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 2px light-dark(#f1d5c7,#3a2420)}
+.qr{display:block;width:100%;height:auto;border-radius:12px}
+.qr-zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit}
+.zoom-hint{display:block;margin-top:6px;font:600 12.5px/1.2 Nunito,sans-serif;color:#86685f}
+.qdlg{padding:16px;border:0;border-radius:24px;background:#fff;max-width:min(94vw,560px);max-height:94vh;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.qdlg::backdrop{background:rgba(30,8,8,.7);backdrop-filter:blur(3px)}
+.qdlg img{display:block;width:auto;max-width:100%;max-height:calc(94vh - 110px);margin:0 auto;border-radius:12px}
+.qdlg .btn{margin-top:12px}
+.qris-body{display:flex;flex-direction:column;gap:6px;color:#2a1210}
+.qris-tag{align-self:flex-start;padding:4px 10px;border-radius:8px;background:#e31e24;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em}
+.qris-body b{font:600 19px/1.2 Fredoka,sans-serif}
+.qris-body>span:not(.qris-tag){font-size:14.5px;color:#6b4a44}
+.qris-body small{font-size:12.5px;color:#86685f;font-weight:700}
+.qris-body em{font-style:normal;font-size:13px;color:#86685f}
+.qris-dl{align-self:flex-start;margin-top:6px;min-height:46px;padding:0 18px;font-size:15px}
+@media(max-width:600px){.qris{grid-template-columns:minmax(0,1fr);text-align:center}.qr{max-width:280px;margin:0 auto}.qris-tag,.qris-dl{align-self:center}}
 .don-note{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
 .don-note b{color:var(--ink)}
 .uses{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -617,7 +635,25 @@ footer nav a:hover{text-decoration:underline}
           </div>
           <p class="acc-name">a.n. <b>TPQ Baiturrahman</b></p>
         </div>
-        <span class="don-note">Pastikan nama penerima tertulis <b>TPQ Baiturrahman</b> sebelum transfer. Jazakumullahu khairan atas kebaikan Anda.</span>
+        <p class="or"><span>atau</span></p>
+        <div class="qris">
+          <button type="button" class="qr-zoom" id="qrisOpen" aria-label="Perbesar QRIS"><img class="qr" src="assets/qris-code.png" alt="Kode QRIS donasi TPQ Baiturrahman" width="511" height="511" loading="lazy" decoding="async"><span class="zoom-hint">Ketuk untuk memperbesar</span></button>
+          <div class="qris-body">
+            <span class="qris-tag">QRIS</span>
+            <b>Scan QRIS untuk donasi</b>
+            <span>Bisa dengan aplikasi bank atau e-wallet apa pun yang berlogo QRIS.</span>
+            <small>a.n. TPQ BAITURRAHMAN · NMID ID1026664916206</small>
+            <a class="btn qbtn qris-dl" href="assets/qris-tpq-baiturrahman.jpg" download="QRIS-TPQ-Baiturrahman.jpg" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh QRIS
+            </a>
+            <em>Donasi dari HP? Unduh QRIS-nya, lalu pilih "scan dari galeri" di aplikasi pembayaran.</em>
+          </div>
+        </div>
+        <dialog class="qdlg" id="qrisDlg" aria-label="QRIS TPQ Baiturrahman">
+          <img src="assets/qris-tpq-baiturrahman.jpg" alt="QRIS resmi TPQ Baiturrahman, NMID ID1026664916206" width="796" height="1124" loading="lazy" decoding="async">
+          <button type="button" class="btn qbtn" id="qrisClose">Tutup</button>
+        </dialog>
+        <span class="don-note">Pastikan nama penerima tertulis <b>TPQ Baiturrahman</b> sebelum transfer atau membayar lewat QRIS. Jazakumullahu khairan atas kebaikan Anda.</span>
       </div>
       <div><p class="uses-h">Donasi Anda membantu</p>
       <ul class="uses">
@@ -802,6 +838,11 @@ footer nav a:hover{text-decoration:underline}
     try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
     if(ok){cb.textContent='Tersalin ✓';cb.classList.add('done');setTimeout(()=>{cb.textContent='Salin';cb.classList.remove('done')},2200)}
     else{const r=document.createRange();r.selectNodeContents(document.getElementById('accNo'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}})}
+
+  /* QRIS perbesar */
+  {const dl=document.getElementById('qrisDlg'),op=document.getElementById('qrisOpen'),cl=document.getElementById('qrisClose');
+   if(dl&&op&&dl.showModal){op.addEventListener('click',()=>dl.showModal());cl.addEventListener('click',()=>dl.close());dl.addEventListener('click',e=>{if(e.target===dl)dl.close()})}
+   else if(op){op.addEventListener('click',()=>{location.href='assets/qris-tpq-baiturrahman.jpg'})}}
 
   const stars=document.getElementById('stars');
   let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
