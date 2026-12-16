@@ -232,8 +232,12 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 .qris-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#e31e24;color:#fff;font:600 16px/1 Fredoka,sans-serif;cursor:pointer;box-shadow:0 4px 0 #a5161b;transition:transform .2s}
 .qris-btn:hover{transform:translateY(-2px)}
 .qris-btn svg{width:20px;height:20px}
-.don-note{position:relative;display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--soft)}
-.don-note svg{width:18px;height:18px;color:#1fa855;flex:none}
+.confirm{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:16px;padding:16px 20px;border-radius:22px;background:light-dark(#eaf8ef,#12261a);box-shadow:inset 0 0 0 1.5px light-dark(#bfe8cd,#1f4a2e)}
+.confirm-txt{flex:1 1 320px}
+.confirm-txt b{display:block;font:600 18px/1.2 Fredoka,sans-serif}
+.confirm-txt span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.confirm .btn{flex:none}
+@media(max-width:600px){.confirm .btn{width:100%;justify-content:center}}
 .qris-tag{display:inline-block;margin-bottom:4px;padding:4px 10px;border-radius:8px;background:#e31e24;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em}
 .qdlg{box-sizing:border-box;width:min(92vw,520px,calc((92vh - 100px) * 0.7082 + 32px));max-width:none;max-height:none;overflow:hidden;padding:16px;border:0;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .qdlg::backdrop{background:rgba(30,8,8,.7);backdrop-filter:blur(3px)}
@@ -648,7 +652,15 @@ footer nav a:hover{text-decoration:underline}
           <button type="button" class="qris-btn" id="qrisOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/></svg>Tampilkan QRIS</button>
         </div>
       </div>
-      <p class="don-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pastikan penerima tertulis TPQ Baiturrahman. Jazakumullahu khairan atas kebaikan Anda.</p>
+      <div class="confirm">
+        <div class="confirm-txt">
+          <b>Sudah transfer?</b>
+          <span>Kirim bukti donasi ke pengurus agar bisa kami catat dan sampaikan terima kasih. Pastikan penerima tertulis TPQ Baiturrahman.</span>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/6281213041786?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20donasi%20untuk%20TPQ%20Baiturrahman.%0A%0ANama%3A%20%0ANominal%3A%20Rp%0AVia%3A%20Transfer%20BSI%20%2F%20QRIS%0A%0ABerikut%20bukti%20transfernya.%20Jazakallahu%20khairan." target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Konfirmasi via WhatsApp
+        </a>
+      </div>
       <dialog class="qdlg" id="qrisDlg" aria-label="QRIS TPQ Baiturrahman">
         <img src="assets/qris-tpq-baiturrahman.jpg" alt="QRIS resmi TPQ Baiturrahman, NMID ID1026664916206" width="796" height="1124" loading="lazy" decoding="async">
         <button type="button" class="btn qbtn" id="qrisClose">Tutup</button>
