@@ -235,9 +235,9 @@ background:linear-gradient(160deg,#240a12 0%,#4d1219 35%,#8d1f20 70%,#b12b24 88%
 .don-note{position:relative;display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--soft)}
 .don-note svg{width:18px;height:18px;color:#1fa855;flex:none}
 .qris-tag{display:inline-block;margin-bottom:4px;padding:4px 10px;border-radius:8px;background:#e31e24;color:#fff;font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em}
-.qdlg{padding:16px;border:0;border-radius:24px;background:#fff;max-width:min(94vw,560px);max-height:94vh;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.qdlg{box-sizing:border-box;width:min(92vw,520px,calc((92vh - 100px) * 0.7082 + 32px));max-width:none;max-height:none;overflow:hidden;padding:16px;border:0;border-radius:24px;background:#fff;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .qdlg::backdrop{background:rgba(30,8,8,.7);backdrop-filter:blur(3px)}
-.qdlg img{display:block;width:auto;max-width:100%;max-height:calc(94vh - 110px);margin:0 auto;border-radius:12px}
+.qdlg img{display:block;width:100%;height:auto;aspect-ratio:796/1124;margin:0 auto;border-radius:12px}
 .qdlg .btn{margin-top:12px}
 @media(max-width:900px){.don-head,.pay{grid-template-columns:minmax(0,1fr)}.uses{justify-content:flex-start}}
 @media(max-width:600px){.uses{grid-template-columns:minmax(0,1fr)}.qris-btn{align-self:stretch;justify-content:center}}
